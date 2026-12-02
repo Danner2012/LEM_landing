@@ -8,6 +8,7 @@ interface BackendProduct {
   id: number;
   nombre: string;
   slug: string;
+  codigo_arquetipo_3d?: string;
   categoria_nombre: string;
   precio_base_2plazas: string;
   imagen_principal: string | null;
@@ -34,11 +35,16 @@ export default async function SearchPage({
   let fromDatabase = false;
 
   try {
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+    const rawApiBase = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+    const apiBase = rawApiBase.replace(/\/api\/?$/, '').replace(/\/$/, '');
     const res = await fetch(`${apiBase}/api/catalog/productos/`, { cache: 'no-store' });
     if (res.ok) {
       const json = await res.json();
-      const list: BackendProduct[] = Array.isArray(json) ? json : json.results || [];
+      const rawList: BackendProduct[] = Array.isArray(json) ? json : json.results || [];
+      const has3dCatalog = rawList.some((p) => Boolean(p.codigo_arquetipo_3d));
+      const list = has3dCatalog
+        ? rawList.filter((p) => Boolean(p.codigo_arquetipo_3d) || (p.imagenes && p.imagenes.length > 0))
+        : rawList;
       if (list.length > 0) {
         fromDatabase = true;
         dbProducts = list.map((p) => {
@@ -54,7 +60,7 @@ export default async function SearchPage({
             p.imagen_principal ||
             p.imagenes?.[0]?.url_efectiva ||
             p.imagenes?.[0]?.ruta_publica ||
-            '/catalogo_dorwin/01_fichas_tecnicas_colchones/colchon_ficha_casata_pedic.jpg';
+            '/catalogo_dorwin/01_fichas_tecnicas_colchones/002_ficha_casata_pedic_160kg_d40_extrafirme_34cm.jpeg';
 
           return {
             title: p.nombre,

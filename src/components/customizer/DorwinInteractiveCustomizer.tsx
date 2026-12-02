@@ -112,7 +112,8 @@ export function DorwinInteractiveCustomizer({ compact = false }: { compact?: boo
 
   // Sync catalog products, images, and prices from PostgreSQL backend (/api/catalog/configurador-datos/)
   useEffect(() => {
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+    const rawApiBase = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+    const apiBase = rawApiBase.replace(/\/api\/?$/, '').replace(/\/$/, '');
     fetch(`${apiBase}/api/catalog/configurador-datos/`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -322,12 +323,14 @@ export function DorwinInteractiveCustomizer({ compact = false }: { compact?: boo
     setSavingQuote(true);
     let code = savedQuoteCode;
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+      const rawApiBase = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+      const apiBase = rawApiBase.replace(/\/api\/?$/, '').replace(/\/$/, '');
       const res = await fetch(`${apiBase}/api/catalog/cotizaciones-personalizadas/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           cliente_nombre: clienteNombre.trim(),
+          cliente_celular: clienteTelefono.trim(),
           cliente_telefono: clienteTelefono.trim(),
           medida: selectedSize.nombre,
           espaldar_codigo: includeHeadboard ? selectedHeadboard.id : null,

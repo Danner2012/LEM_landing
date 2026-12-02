@@ -1,36 +1,55 @@
-# DORWIN - Landing Page (Tienda Pública)
+# DORWIN - Landing Page & Personalizador 3D Interactivo
 
-Este es el sitio web público para los clientes, construido con Next.js 16 y Tailwind CSS.
+Tienda pública y estudio de personalización 3D en tiempo real para colchones ergonómicos, espaldares, bases somier y accesorios DORWIN®, construido con Next.js 16, Tailwind CSS y Three.js.
 
-## Requisitos
-- Node.js (v18 o superior).
+---
 
-## Configuración y Arranque (Paso a Paso)
+## Actualización Rápida (Si ya tienes el proyecto clonado)
 
-Sigue estos pasos para levantar el sitio web público en tu máquina local:
+Para descargar todos los diseños 3D, las vistas actualizadas y el catálogo completo de imágenes (`public/catalogo_dorwin/`):
 
-### Paso 1: Clonar el proyecto
-Abre tu terminal, clona el repositorio y entra a la carpeta:
 ```bash
-git clone <url-del-repositorio>
-cd landing
+git checkout developer
+git pull origin developer
+npm install
+npm run dev
 ```
 
-### Paso 2: Instalar las dependencias
-Asegúrate de tener Node.js instalado (v18+) y ejecuta:
+> **Importante:** Asegúrate de tener corriendo en paralelo el backend (`LEM_backend` en `http://127.0.0.1:8000` habiendo ejecutado `python manage.py migrate`) para que el personalizador y el catálogo sincronicen precios, variantes y cotizaciones directamente con PostgreSQL.
+
+---
+
+## Instalación desde Cero (Paso a Paso)
+
+### Requisitos
+- Node.js v18 o superior.
+
+### Paso 1: Clonar el repositorio
+```bash
+git clone https://github.com/Danner2012/LEM_landing.git
+cd LEM_landing
+git checkout developer
+```
+
+### Paso 2: Instalar dependencias
+Instala Next.js, Three.js y demás librerías del proyecto:
 ```bash
 npm install
 ```
 
-### Paso 3: Configurar Variables de Entorno (.env)
-Si el landing necesita conectarse a la API, debes crear un archivo `.env` en la raíz de la carpeta con esta variable:
+### Paso 3: Configurar Variables de Entorno (`.env`)
+Crea un archivo `.env` en la raíz del proyecto apuntando al servidor backend:
 ```env
-NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 ```
 
 ### Paso 4: Iniciar el Servidor de Desarrollo
-Levanta la aplicación con Next.js:
 ```bash
 npm run dev
 ```
-La página web estará disponible en `http://localhost:3000`.
+
+Rutas principales disponibles en tu navegador:
+- **Inicio / Catálogo Destacado:** `http://localhost:3000`
+- **Personalizador 3D Interactivo (Suite Penthouse):** `http://localhost:3000/personalizar`
+- **Catálogo Filtrable (Colchones, Espaldares y Bases):** `http://localhost:3000/search`
+- **Sucursales Oficiales y Garantías:** `http://localhost:3000/about`
